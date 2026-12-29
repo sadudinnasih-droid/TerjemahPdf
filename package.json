@@ -1,0 +1,25 @@
+{
+  "name": "bacapdf",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BacaPDF & Terjemah - pembaca PDF/EPUB dan kitab, dibungkus Capacitor untuk Android dan iOS",
+  "scripts": {
+    "build:web": "node scripts/build-web.mjs",
+    "sync": "npm run build:web && npx cap sync",
+    "icons": "npx @capacitor/assets generate --android --ios --iconBackgroundColor '#1A69E2' --splashBackgroundColor '#1A69E2'",
+    "open:android": "npm run sync && npx cap open android",
+    "open:ios": "npm run sync && npx cap open ios"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.0",
+    "@capacitor/core": "^7.4.0",
+    "@capacitor/ios": "^7.4.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.4.0"
+  }
+}

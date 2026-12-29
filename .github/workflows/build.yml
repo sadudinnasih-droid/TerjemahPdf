@@ -26,8 +26,13 @@ jobs:
       - name: Build web assets
         run: npm run build --if-present
 
-      - name: Pasang index.html revisi
-        run: cp native/web/index.html www/index.html
+      - name: Siapkan folder www dan salin web
+        run: |
+          mkdir -p www
+          cp native/web/index.html www/index.html
+          if [ -f native/web/config.js ]; then
+            cp native/web/config.js www/config.js
+          fi
 
       - name: Tambah project Android (jika belum ada)
         run: |
